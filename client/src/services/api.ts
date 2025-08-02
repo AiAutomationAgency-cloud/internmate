@@ -130,3 +130,109 @@ export const aiService = {
     }
   }
 };
+
+// User service for user management
+export const userService = {
+  getUser: async (id: number) => {
+    const response = await fetch(`/api/users/${id}`);
+    if (!response.ok) throw new Error('Failed to fetch user');
+    return response.json();
+  },
+
+  createUser: async (userData: { email: string; full_name: string; supabase_id?: string }) => {
+    const response = await fetch('/api/users', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(userData)
+    });
+    if (!response.ok) throw new Error('Failed to create user');
+    return response.json();
+  },
+
+  getUserByEmail: async (email: string) => {
+    const response = await fetch(`/api/users/email/${email}`);
+    if (!response.ok) throw new Error('Failed to fetch user by email');
+    return response.json();
+  }
+};
+
+// Automation service for job applications and processes
+export const automationService = {
+  searchJobs: async (criteria: any) => {
+    try {
+      const response = await fetch('/api/jobs/search', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(criteria)
+      });
+      if (!response.ok) throw new Error('Failed to search jobs');
+      return response.json();
+    } catch (error) {
+      console.error('Job search error:', error);
+      return { jobs: [], total: 0 };
+    }
+  },
+
+  autoApply: async (jobId: string, resumeId: number) => {
+    try {
+      const response = await fetch('/api/jobs/auto-apply', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ jobId, resumeId })
+      });
+      if (!response.ok) throw new Error('Failed to auto-apply');
+      return response.json();
+    } catch (error) {
+      console.error('Auto-apply error:', error);
+      return { success: false, error: error.message };
+    }
+  }
+};
+
+// Higher studies service for university and scholarship search
+export const higherStudiesService = {
+  searchUniversities: async (filters: any) => {
+    try {
+      const response = await fetch('/api/universities/search', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(filters)
+      });
+      if (!response.ok) throw new Error('Failed to search universities');
+      return response.json();
+    } catch (error) {
+      console.error('University search error:', error);
+      return { universities: [], total: 0 };
+    }
+  },
+
+  searchScholarships: async (filters: any) => {
+    try {
+      const response = await fetch('/api/scholarships/search', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(filters)
+      });
+      if (!response.ok) throw new Error('Failed to search scholarships');
+      return response.json();
+    } catch (error) {
+      console.error('Scholarship search error:', error);
+      return { scholarships: [], total: 0 };
+    }
+  },
+
+  getRecommendations: async (userProfile: any) => {
+    try {
+      const response = await fetch('/api/higher-studies/recommendations', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(userProfile)
+      });
+      if (!response.ok) throw new Error('Failed to get recommendations');
+      return response.json();
+    } catch (error) {
+      console.error('Recommendations error:', error);
+      return { recommendations: [] };
+    }
+  }
+};
