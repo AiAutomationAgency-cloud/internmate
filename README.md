@@ -192,6 +192,3 @@ npm run check       # TypeScript type checking
 4. Test locally
 5. Submit a pull request
 
-## 📄 License
-
-MIT License - see LICENSE file for details
