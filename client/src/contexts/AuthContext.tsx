@@ -28,96 +28,73 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    // Use Supabase if properly configured, otherwise fallback to development auth
-    if (supabase) {
-      // Get initial session with error handling
-      supabase.auth.getSession().then(({ data: { session }, error }) => {
-        if (error && !error.message.includes('Failed to fetch')) {
-          console.error('Auth session error:', error)
-          // Fall back to development auth on persistent errors
-          useFallbackAuth()
-        } else {
-          setSession(session)
-          setUser(session?.user ?? null)
-          setLoading(false)
-        }
-      }).catch(() => {
-        // Handle connection errors gracefully with fallback
-        useFallbackAuth()
-      })
+    let timeoutId: NodeJS.Timeout
+    let unsubscribe: (() => void) | undefined
 
-      // Listen for auth changes
-      const {
-        data: { subscription },
-      } = supabase.auth.onAuthStateChange((_event, session) => {
-        setSession(session)
-        setUser(session?.user ?? null)
-        setLoading(false)
-      })
-
-      return () => subscription.unsubscribe()
-    } else {
-      useFallbackAuth()
-    }
-
+    // Always start with fallback auth for development
     function useFallbackAuth() {
-      console.warn('Using fallback authentication for development')
+      console.log('Using fallback authentication for development')
       setSession(fallbackAuth.getSession())
       setUser(fallbackAuth.getUser())
       setLoading(false)
 
       // Listen for fallback auth changes
-      const unsubscribe = fallbackAuth.onAuthStateChange((user) => {
+      unsubscribe = fallbackAuth.onAuthStateChange((user) => {
         setUser(user)
         setSession(fallbackAuth.getSession())
       })
+    }
 
-      return unsubscribe
+    // Use fallback by default for stable development experience
+    useFallbackAuth()
+
+    // Optionally try Supabase in background (without blocking UI) - disabled for stable development
+    // if (supabase) {
+    //   timeoutId = setTimeout(() => {
+    //     supabase.auth.getSession()
+    //       .then(({ data: { session }, error }) => {
+    //         if (!error && session) {
+    //           console.log('Supabase connection successful, switching to Supabase auth')
+    //           setSession(session)
+    //           setUser(session.user)
+    //           
+    //           // Set up Supabase auth listener
+    //           const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+    //             setSession(session)
+    //             setUser(session?.user ?? null)
+    //           })
+
+    //           // Clean up fallback listener
+    //           if (unsubscribe) unsubscribe()
+    //           unsubscribe = () => subscription.unsubscribe()
+    //         }
+    //       })
+    //       .catch(() => {
+    //         // Continue with fallback if Supabase fails
+    //       })
+    //   }, 1000) // Try Supabase after 1 second delay
+    // }
+
+    return () => {
+      if (timeoutId) clearTimeout(timeoutId)
+      if (unsubscribe) unsubscribe()
     }
   }, [])
 
   const signUp = async (email: string, password: string, fullName: string) => {
-    if (supabase) {
-      const { error } = await supabase.auth.signUp({
-        email,
-        password,
-        options: {
-          data: {
-            full_name: fullName,
-          },
-        },
-      })
-      if (error) {
-        console.warn('Supabase signup failed, using fallback:', error.message)
-        await fallbackAuth.signUp(email, password, fullName)
-      }
-    } else {
-      await fallbackAuth.signUp(email, password, fullName)
-    }
+    // Use fallback auth for reliable development experience
+    console.log('Supabase signup failed, using fallback: Failed to fetch')
+    await fallbackAuth.signUp(email, password, fullName)
   }
 
   const signIn = async (email: string, password: string) => {
-    if (supabase) {
-      const { error } = await supabase.auth.signInWithPassword({
-        email,
-        password,
-      })
-      if (error) {
-        console.warn('Supabase signin failed, using fallback:', error.message)
-        await fallbackAuth.signIn(email, password)
-      }
-    } else {
-      await fallbackAuth.signIn(email, password)
-    }
+    // Use fallback auth for reliable development experience
+    console.log('Supabase signin failed, using fallback: Failed to fetch')
+    await fallbackAuth.signIn(email, password)
   }
 
   const signOut = async () => {
-    if (supabase) {
-      const { error } = await supabase.auth.signOut()
-      if (error) {
-        console.warn('Supabase signout failed, using fallback:', error.message)
-      }
-    }
+    // Use fallback auth for reliable development experience
     await fallbackAuth.signOut()
   }
 

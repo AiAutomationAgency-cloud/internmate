@@ -16,20 +16,28 @@ export const supabase = supabaseUrl && supabaseAnonKey
   ? createClient(supabaseUrl, supabaseAnonKey, {
       auth: {
         autoRefreshToken: false, // Disable auto-refresh to prevent connection loops
-        persistSession: true,
-        detectSessionInUrl: false
+        persistSession: false, // Disable persistence to avoid refresh loops
+        detectSessionInUrl: false,
+        flowType: 'implicit'
+      },
+      global: {
+        fetch: (url, options = {}) => {
+          const controller = new AbortController()
+          const timeoutId = setTimeout(() => controller.abort(), 5000)
+          
+          return fetch(url, {
+            ...options,
+            signal: controller.signal
+          }).catch(error => {
+            console.warn('Supabase fetch failed, falling back to development mode')
+            throw error
+          }).finally(() => {
+            clearTimeout(timeoutId)
+          })
+        }
       }
     })
   : null
 
-// Only test connection if client is properly configured
-if (supabase) {
-  // Simple test without auto-refresh
-  supabase.auth.getSession().then(({ data, error }) => {
-    if (error && !error.message.includes('Failed to fetch')) {
-      console.error('Supabase connection error:', error)
-    }
-  }).catch(() => {
-    // Silently handle connection errors during development
-  })
-}
+// Skip connection test to avoid startup errors
+console.log('Supabase client:', supabase ? 'initialized' : 'using fallback auth')
