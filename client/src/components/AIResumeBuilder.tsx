@@ -17,6 +17,46 @@ import {
 import { aiService } from '../services/api';
 import toast from 'react-hot-toast';
 
+interface Experience {
+  id: number;
+  company: string;
+  position: string;
+  startDate: string;
+  endDate: string;
+  description: string;
+}
+
+interface Education {
+  id: number;
+  degree: string;
+  institution: string;
+  startDate: string;
+  endDate: string;
+  description?: string;
+}
+
+interface Project {
+  id: number;
+  name: string;
+  description: string;
+  technologies: string[];
+  link?: string;
+}
+
+interface CustomTemplate {
+  name: string;
+  description: string;
+  image: string | null;
+  fields: TemplateField[];
+}
+
+interface TemplateField {
+  name: string;
+  type: string;
+  label: string;
+  required: boolean;
+}
+
 const AIResumeBuilder = () => {
   const [resumeData, setResumeData] = useState({
     personalInfo: {
@@ -28,33 +68,33 @@ const AIResumeBuilder = () => {
       location: ''
     },
     summary: '',
-    experience: [],
-    education: [],
-    skills: { technical: [], soft: [], languages: [] },
-    projects: []
+    experience: [] as Experience[],
+    education: [] as Education[],
+    skills: { technical: [] as string[], soft: [] as string[], languages: [] as string[] },
+    projects: [] as Project[]
   });
 
   const [selectedTemplate, setSelectedTemplate] = useState('modern');
   const [atsScore, setAtsScore] = useState(0);
-  const [aiSuggestions, setAiSuggestions] = useState([]);
+  const [aiSuggestions, setAiSuggestions] = useState<string[]>([]);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [isGenerating, setIsGenerating] = useState(false);
   const [isAutoFilling, setIsAutoFilling] = useState(false);
   const [showPreview, setShowPreview] = useState(false);
   const [showCustomTemplateModal, setShowCustomTemplateModal] = useState(false);
-  const [customTemplate, setCustomTemplate] = useState({
+  const [customTemplate, setCustomTemplate] = useState<CustomTemplate>({
     name: '',
     description: '',
     image: null,
     fields: []
   });
-  const [customTemplates, setCustomTemplates] = useState([]);
+  const [customTemplates, setCustomTemplates] = useState<CustomTemplate[]>([]);
   const [isTemplateLibraryOpen, setIsTemplateLibraryOpen] = useState(false);
-  const [uploadedTemplate, setUploadedTemplate] = useState(null);
+  const [uploadedTemplate, setUploadedTemplate] = useState<File | null>(null);
   const [downloadFormat, setDownloadFormat] = useState('pdf');
   const [isDownloading, setIsDownloading] = useState(false);
   const [showATSResults, setShowATSResults] = useState(false);
-  const [missingKeywords, setMissingKeywords] = useState([]);
+  const [missingKeywords, setMissingKeywords] = useState<string[]>([]);
   const [jobDescription, setJobDescription] = useState('');
 
   // Load custom templates on component mount
@@ -74,7 +114,7 @@ const AIResumeBuilder = () => {
   };
 
   // Save custom templates to localStorage
-  const saveCustomTemplates = (templates) => {
+  const saveCustomTemplates = (templates: CustomTemplate[]) => {
     try {
       localStorage.setItem('customTemplates', JSON.stringify(templates));
       setCustomTemplates(templates);
@@ -127,8 +167,8 @@ const AIResumeBuilder = () => {
   ];
 
   // Custom template upload and parsing
-  const handleTemplateUpload = (event) => {
-    const file = event.target.files[0];
+  const handleTemplateUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
     if (!file) return;
 
     if (file.type === 'application/pdf' || file.type === 'application/vnd.openxmlformats-officedocument.wordprocessingml.document') {
@@ -141,7 +181,7 @@ const AIResumeBuilder = () => {
   };
 
   // Parse template fields using AI
-  const parseTemplateFields = async (file) => {
+  const parseTemplateFields = async (file: File) => {
     try {
       const formData = new FormData();
       formData.append('template', file);
@@ -340,7 +380,7 @@ const AIResumeBuilder = () => {
   };
 
   // Download as PDF
-  const downloadAsPDF = (htmlContent) => {
+  const downloadAsPDF = (htmlContent: string) => {
     const blob = new Blob([htmlContent], { type: 'text/html' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -353,7 +393,7 @@ const AIResumeBuilder = () => {
   };
 
   // Download as Word document
-  const downloadAsWord = (htmlContent) => {
+  const downloadAsWord = (htmlContent: string) => {
     const blob = new Blob([htmlContent], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -394,7 +434,7 @@ const AIResumeBuilder = () => {
   }, [resumeData]);
 
   // Calculate ATS score
-  const calculateATSScore = (data) => {
+  const calculateATSScore = (data: any) => {
     let score = 0;
     
     // Personal info completeness (20 points)
@@ -420,7 +460,7 @@ const AIResumeBuilder = () => {
   };
 
   // Generate dynamic suggestions
-  const generateDynamicSuggestions = (data) => {
+  const generateDynamicSuggestions = (data: any) => {
     const suggestions = [];
     
     if (!data.personalInfo.fullName) {
@@ -533,12 +573,12 @@ const AIResumeBuilder = () => {
     toast.success('Custom template saved successfully!');
   };
 
-  const handleImageUpload = (event) => {
-    const file = event.target.files[0];
+  const handleImageUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
     if (file) {
       const reader = new FileReader();
       reader.onload = (e) => {
-        setCustomTemplate(prev => ({ ...prev, image: e.target.result }));
+        setCustomTemplate(prev => ({ ...prev, image: e.target?.result as string }));
       };
       reader.readAsDataURL(file);
     }
