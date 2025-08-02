@@ -128,6 +128,24 @@ export const aiService = {
         'Stay updated with industry trends and certifications'
       ];
     }
+  },
+
+  matchInternships: async (userProfile: any, internships: any[]) => {
+    try {
+      // Mock AI matching for development
+      const matches = internships.map(internship => ({
+        ...internship,
+        matchPercentage: Math.floor(Math.random() * 30) + 70 // 70-100% match
+      }));
+      
+      return {
+        success: true,
+        matches: matches.sort((a, b) => b.matchPercentage - a.matchPercentage)
+      };
+    } catch (error) {
+      console.error('Internship matching error:', error);
+      return { success: false, matches: [] };
+    }
   }
 };
 
@@ -185,6 +203,61 @@ export const automationService = {
     } catch (error) {
       console.error('Auto-apply error:', error);
       return { success: false, error: error.message };
+    }
+  },
+
+  scrapeInternships: async (filters = {}) => {
+    try {
+      const response = await fetch('/api/internships/scrape', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(filters)
+      });
+      if (!response.ok) throw new Error('Failed to scrape internships');
+      return response.json();
+    } catch (error) {
+      console.error('Internship scraping error:', error);
+      return { success: false, internships: [], error: error.message };
+    }
+  },
+
+  startAutoApply: async (criteria: any) => {
+    try {
+      const response = await fetch('/api/auto-apply/start', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(criteria)
+      });
+      if (!response.ok) throw new Error('Failed to start auto-apply');
+      return response.json();
+    } catch (error) {
+      console.error('Auto-apply start error:', error);
+      return { success: false, error: error.message };
+    }
+  },
+
+  stopAutoApply: async () => {
+    try {
+      const response = await fetch('/api/auto-apply/stop', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' }
+      });
+      if (!response.ok) throw new Error('Failed to stop auto-apply');
+      return response.json();
+    } catch (error) {
+      console.error('Auto-apply stop error:', error);
+      return { success: false, error: error.message };
+    }
+  },
+
+  getAutoApplyStatus: async () => {
+    try {
+      const response = await fetch('/api/auto-apply/status');
+      if (!response.ok) throw new Error('Failed to get auto-apply status');
+      return response.json();
+    } catch (error) {
+      console.error('Auto-apply status error:', error);
+      return { isActive: false, applicationsCount: 0 };
     }
   }
 };

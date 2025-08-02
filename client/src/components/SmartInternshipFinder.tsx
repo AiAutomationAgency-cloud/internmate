@@ -20,8 +20,8 @@ import toast from 'react-hot-toast';
 const SmartInternshipFinder = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [location, setLocation] = useState('');
-  const [internships, setInternships] = useState([]);
-  const [matchedInternships, setMatchedInternships] = useState([]);
+  const [internships, setInternships] = useState<any[]>([]);
+  const [matchedInternships, setMatchedInternships] = useState<any[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [autoApplyStatus, setAutoApplyStatus] = useState({
     isActive: false,
@@ -90,13 +90,13 @@ const SmartInternshipFinder = () => {
     }, 30000); // Check every 30 seconds
 
     // Store interval ID for cleanup
-    window.scrapingInterval = interval;
+    (window as any).scrapingInterval = interval;
   };
 
   const stopLiveScraping = () => {
     setIsScrapingLive(false);
-    if (window.scrapingInterval) {
-      clearInterval(window.scrapingInterval);
+    if ((window as any).scrapingInterval) {
+      clearInterval((window as any).scrapingInterval);
     }
     toast.success('Live scraping stopped');
   };
