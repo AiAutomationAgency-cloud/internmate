@@ -1,0 +1,372 @@
+Supabase URL: Set
+supabase.ts:8 Supabase Anon Key: Set
+hook.js:608 TypeError: Failed to fetch
+    at helpers.ts:105:23
+    at _handleRequest2 (fetch.ts:184:20)
+    at _request (fetch.ts:157:22)
+    at GoTrueClient.ts:2058:24
+    at helpers.ts:228:32
+    at helpers.ts:241:5
+    at new Promise (<anonymous>)
+    at retryable (helpers.ts:223:19)
+    at SupabaseAuthClient._refreshAccessToken (GoTrueClient.ts:2050:20)
+    at SupabaseAuthClient._callRefreshToken (GoTrueClient.ts:2201:42)
+overrideMethod @ hook.js:608Understand this error
+hook.js:608 TypeError: Failed to fetch
+    at helpers.ts:105:23
+    at _handleRequest2 (fetch.ts:184:20)
+    at _request (fetch.ts:157:22)
+    at GoTrueClient.ts:2058:24
+    at async helpers.ts:228:26
+overrideMethod @ hook.js:608Understand this error
+hook.js:608 TypeError: Failed to fetch
+    at helpers.ts:105:23
+    at _handleRequest2 (fetch.ts:184:20)
+    at _request (fetch.ts:157:22)
+    at GoTrueClient.ts:2058:24
+    at async helpers.ts:228:26
+overrideMethod @ hook.js:608Understand this error
+hook.js:608 TypeError: Failed to fetch
+    at helpers.ts:105:23
+    at _handleRequest2 (fetch.ts:184:20)
+    at _request (fetch.ts:157:22)
+    at GoTrueClient.ts:2058:24
+    at async helpers.ts:228:26
+overrideMethod @ hook.js:608Understand this error
+hook.js:608 TypeError: Failed to fetch
+    at helpers.ts:105:23
+    at _handleRequest2 (fetch.ts:184:20)
+    at _request (fetch.ts:157:22)
+    at GoTrueClient.ts:2058:24
+    at async helpers.ts:228:26
+overrideMethod @ hook.js:608Understand this error
+hook.js:608 TypeError: Failed to fetch
+    at helpers.ts:105:23
+    at _handleRequest2 (fetch.ts:184:20)
+    at _request (fetch.ts:157:22)
+    at GoTrueClient.ts:2058:24
+    at async helpers.ts:228:26
+overrideMethod @ hook.js:608Understand this error
+hook.js:608 TypeError: Failed to fetch
+    at helpers.ts:105:23
+    at _handleRequest2 (fetch.ts:184:20)
+    at _request (fetch.ts:157:22)
+    at GoTrueClient.ts:2058:24
+    at async helpers.ts:228:26
+overrideMethod @ hook.js:608Understand this error
+hook.js:608 TypeError: Failed to fetch
+    at helpers.ts:105:23
+    at _handleRequest2 (fetch.ts:184:20)
+    at _request (fetch.ts:157:22)
+    at GoTrueClient.ts:2058:24
+    at async helpers.ts:228:26
+overrideMethod @ hook.js:608Understand this error
+hook.js:608 AuthRetryableFetchError: Failed to fetch
+    at _handleRequest2 (fetch.ts:191:11)
+    at async _request (fetch.ts:157:16)
+    at async GoTrueClient.ts:2058:18
+    at async helpers.ts:228:26
+overrideMethod @ hook.js:608Understand this error
+hook.js:608 TypeError: Failed to fetch
+    at helpers.ts:105:23
+    at _handleRequest2 (fetch.ts:184:20)
+    at _request (fetch.ts:157:22)
+    at GoTrueClient.ts:2058:24
+    at helpers.ts:228:32
+    at helpers.ts:241:5
+    at new Promise (<anonymous>)
+    at retryable (helpers.ts:223:19)
+    at SupabaseAuthClient._refreshAccessToken (GoTrueClient.ts:2050:20)
+    at SupabaseAuthClient._callRefreshToken (GoTrueClient.ts:2201:42)
+overrideMethod @ hook.js:608Understand this error
+hook.js:608 TypeError: Failed to fetch
+    at helpers.ts:105:23
+    at _handleRequest2 (fetch.ts:184:20)
+    at _request (fetch.ts:157:22)
+    at GoTrueClient.ts:2058:24
+    at async helpers.ts:228:26
+overrideMethod @ hook.js:608Understand this error
+hook.js:608 TypeError: Failed to fetch
+    at helpers.ts:105:23
+    at _handleRequest2 (fetch.ts:184:20)
+    at _request (fetch.ts:157:22)
+    at GoTrueClient.ts:2058:24
+    at async helpers.ts:228:26
+overrideMethod @ hook.js:608Understand this error
+hook.js:608 TypeError: Failed to fetch
+    at helpers.ts:105:23
+    at _handleRequest2 (fetch.ts:184:20)
+    at _request (fetch.ts:157:22)
+    at GoTrueClient.ts:2058:24
+    at async helpers.ts:228:26
+overrideMethod @ hook.js:608Understand this error
+hook.js:608 TypeError: Failed to fetch
+    at helpers.ts:105:23
+    at _handleRequest2 (fetch.ts:184:20)
+    at _request (fetch.ts:157:22)
+    at GoTrueClient.ts:2058:24
+    at async helpers.ts:228:26
+overrideMethod @ hook.js:608Understand this error
+hook.js:608 TypeError: Failed to fetch
+    at helpers.ts:105:23
+    at _handleRequest2 (fetch.ts:184:20)
+    at _request (fetch.ts:157:22)
+    at GoTrueClient.ts:2058:24
+    at async helpers.ts:228:26
+overrideMethod @ hook.js:608Understand this error
+hook.js:608 TypeError: Failed to fetch
+    at helpers.ts:105:23
+    at _handleRequest2 (fetch.ts:184:20)
+    at _request (fetch.ts:157:22)
+    at GoTrueClient.ts:2058:24
+    at async helpers.ts:228:26
+overrideMethod @ hook.js:608Understand this error
+hook.js:608 TypeError: Failed to fetch
+    at helpers.ts:105:23
+    at _handleRequest2 (fetch.ts:184:20)
+    at _request (fetch.ts:157:22)
+    at GoTrueClient.ts:2058:24
+    at async helpers.ts:228:26
+overrideMethod @ hook.js:608Understand this error
+hook.js:608 AuthRetryableFetchError: Failed to fetch
+    at _handleRequest2 (fetch.ts:191:11)
+    at async _request (fetch.ts:157:16)
+    at async GoTrueClient.ts:2058:18
+    at async helpers.ts:228:26
+overrideMethod @ hook.js:608Understand this error
+hook.js:608 Supabase connection error: AuthRetryableFetchError: Failed to fetch
+    at _handleRequest2 (fetch.ts:191:11)
+    at async _request (fetch.ts:157:16)
+    at async GoTrueClient.ts:2058:18
+    at async helpers.ts:228:26
+overrideMethod @ hook.js:608Understand this error
+hook.js:608 TypeError: Failed to fetch
+    at helpers.ts:105:23
+    at _handleRequest2 (fetch.ts:184:20)
+    at _request (fetch.ts:157:22)
+    at GoTrueClient.ts:2058:24
+    at helpers.ts:228:32
+    at helpers.ts:241:5
+    at new Promise (<anonymous>)
+    at retryable (helpers.ts:223:19)
+    at SupabaseAuthClient._refreshAccessToken (GoTrueClient.ts:2050:20)
+    at SupabaseAuthClient._callRefreshToken (GoTrueClient.ts:2201:42)
+overrideMethod @ hook.js:608Understand this error
+hook.js:608 TypeError: Failed to fetch
+    at helpers.ts:105:23
+    at _handleRequest2 (fetch.ts:184:20)
+    at _request (fetch.ts:157:22)
+    at GoTrueClient.ts:2058:24
+    at async helpers.ts:228:26
+overrideMethod @ hook.js:608Understand this error
+hook.js:608 TypeError: Failed to fetch
+    at helpers.ts:105:23
+    at _handleRequest2 (fetch.ts:184:20)
+    at _request (fetch.ts:157:22)
+    at GoTrueClient.ts:2058:24
+    at async helpers.ts:228:26
+overrideMethod @ hook.js:608Understand this error
+hook.js:608 TypeError: Failed to fetch
+    at helpers.ts:105:23
+    at _handleRequest2 (fetch.ts:184:20)
+    at _request (fetch.ts:157:22)
+    at GoTrueClient.ts:2058:24
+    at async helpers.ts:228:26
+overrideMethod @ hook.js:608Understand this error
+hook.js:608 TypeError: Failed to fetch
+    at helpers.ts:105:23
+    at _handleRequest2 (fetch.ts:184:20)
+    at _request (fetch.ts:157:22)
+    at GoTrueClient.ts:2058:24
+    at async helpers.ts:228:26
+overrideMethod @ hook.js:608Understand this error
+hook.js:608 TypeError: Failed to fetch
+    at helpers.ts:105:23
+    at _handleRequest2 (fetch.ts:184:20)
+    at _request (fetch.ts:157:22)
+    at GoTrueClient.ts:2058:24
+    at async helpers.ts:228:26
+overrideMethod @ hook.js:608Understand this error
+hook.js:608 TypeError: Failed to fetch
+    at helpers.ts:105:23
+    at _handleRequest2 (fetch.ts:184:20)
+    at _request (fetch.ts:157:22)
+    at SupabaseAuthClient.signUp (GoTrueClient.ts:460:21)
+    at signUp (AuthContext.tsx:50:43)
+    at handleSubmit (Register.tsx:34:13)
+    at HTMLUnknownElement.callCallback2 (react-dom.development.js:4164:14)
+    at Object.invokeGuardedCallbackDev (react-dom.development.js:4213:16)
+    at invokeGuardedCallback (react-dom.development.js:4277:31)
+    at invokeGuardedCallbackAndCatchFirstError (react-dom.development.js:4291:25)
+overrideMethod @ hook.js:608Understand this error
+hook.js:608 TypeError: Failed to fetch
+    at helpers.ts:105:23
+    at _handleRequest2 (fetch.ts:184:20)
+    at _request (fetch.ts:157:22)
+    at SupabaseAuthClient.signUp (GoTrueClient.ts:460:21)
+    at signUp (AuthContext.tsx:50:43)
+    at handleSubmit (Register.tsx:34:13)
+    at HTMLUnknownElement.callCallback2 (react-dom.development.js:4164:14)
+    at Object.invokeGuardedCallbackDev (react-dom.development.js:4213:16)
+    at invokeGuardedCallback (react-dom.development.js:4277:31)
+    at invokeGuardedCallbackAndCatchFirstError (react-dom.development.js:4291:25)
+overrideMethod @ hook.js:608Understand this error
+hook.js:608 TypeError: Failed to fetch
+    at helpers.ts:105:23
+    at _handleRequest2 (fetch.ts:184:20)
+    at _request (fetch.ts:157:22)
+    at GoTrueClient.ts:2058:24
+    at async helpers.ts:228:26
+overrideMethod @ hook.js:608Understand this error
+hook.js:608 TypeError: Failed to fetch
+    at helpers.ts:105:23
+    at _handleRequest2 (fetch.ts:184:20)
+    at _request (fetch.ts:157:22)
+    at GoTrueClient.ts:2058:24
+    at async helpers.ts:228:26
+overrideMethod @ hook.js:608
+_handleRequest2 @ fetch.ts:188
+await in _handleRequest2
+_request @ fetch.ts:157
+(anonymous) @ GoTrueClient.ts:2058Understand this error
+hook.js:608 TypeError: Failed to fetch
+    at helpers.ts:105:23
+    at _handleRequest2 (fetch.ts:184:20)
+    at _request (fetch.ts:157:22)
+    at GoTrueClient.ts:2058:24
+    at helpers.ts:228:32
+    at helpers.ts:241:5
+    at new Promise (<anonymous>)
+    at retryable (helpers.ts:223:19)
+    at SupabaseAuthClient._refreshAccessToken (GoTrueClient.ts:2050:20)
+    at SupabaseAuthClient._callRefreshToken (GoTrueClient.ts:2201:42)
+overrideMethod @ hook.js:608
+_handleRequest2 @ fetch.ts:188
+await in _handleRequest2
+_request @ fetch.ts:157
+(anonymous) @ GoTrueClient.ts:2058
+(anonymous) @ helpers.ts:228
+(anonymous) @ helpers.ts:241
+retryable @ helpers.ts:223
+_refreshAccessToken @ GoTrueClient.ts:2050
+_callRefreshToken @ GoTrueClient.ts:2201
+__loadSession @ GoTrueClient.ts:1371
+await in __loadSession
+_useSession @ GoTrueClient.ts:1274
+(anonymous) @ GoTrueClient.ts:2416
+(anonymous) @ GoTrueClient.ts:1184Understand this error
+hook.js:608 TypeError: Failed to fetch
+    at helpers.ts:105:23
+    at _handleRequest2 (fetch.ts:184:20)
+    at _request (fetch.ts:157:22)
+    at GoTrueClient.ts:2058:24
+    at async helpers.ts:228:26
+overrideMethod @ hook.js:608
+_handleRequest2 @ fetch.ts:188
+await in _handleRequest2
+_request @ fetch.ts:157
+(anonymous) @ GoTrueClient.ts:2058
+await in (anonymous)
+(anonymous) @ helpers.ts:228
+await in (anonymous)
+(anonymous) @ helpers.ts:241
+retryable @ helpers.ts:223
+_refreshAccessToken @ GoTrueClient.ts:2050
+_callRefreshToken @ GoTrueClient.ts:2201
+__loadSession @ GoTrueClient.ts:1371
+await in __loadSession
+_useSession @ GoTrueClient.ts:1274
+(anonymous) @ GoTrueClient.ts:2416
+(anonymous) @ GoTrueClient.ts:1184Understand this error
+hook.js:608 TypeError: Failed to fetch
+    at helpers.ts:105:23
+    at _handleRequest2 (fetch.ts:184:20)
+    at _request (fetch.ts:157:22)
+    at GoTrueClient.ts:2058:24
+    at async helpers.ts:228:26
+overrideMethod @ hook.js:608
+_handleRequest2 @ fetch.ts:188
+await in _handleRequest2
+_request @ fetch.ts:157
+(anonymous) @ GoTrueClient.ts:2058
+await in (anonymous)
+(anonymous) @ helpers.ts:228
+await in (anonymous)
+(anonymous) @ helpers.ts:241
+retryable @ helpers.ts:223
+_refreshAccessToken @ GoTrueClient.ts:2050
+_callRefreshToken @ GoTrueClient.ts:2201
+__loadSession @ GoTrueClient.ts:1371
+await in __loadSession
+_useSession @ GoTrueClient.ts:1274
+(anonymous) @ GoTrueClient.ts:2416
+(anonymous) @ GoTrueClient.ts:1184Understand this error
+hook.js:608 TypeError: Failed to fetch
+    at helpers.ts:105:23
+    at _handleRequest2 (fetch.ts:184:20)
+    at _request (fetch.ts:157:22)
+    at GoTrueClient.ts:2058:24
+    at async helpers.ts:228:26
+overrideMethod @ hook.js:608
+_handleRequest2 @ fetch.ts:188
+await in _handleRequest2
+_request @ fetch.ts:157
+(anonymous) @ GoTrueClient.ts:2058
+await in (anonymous)
+(anonymous) @ helpers.ts:228
+await in (anonymous)
+(anonymous) @ helpers.ts:241
+retryable @ helpers.ts:223
+_refreshAccessToken @ GoTrueClient.ts:2050
+_callRefreshToken @ GoTrueClient.ts:2201
+__loadSession @ GoTrueClient.ts:1371
+await in __loadSession
+_useSession @ GoTrueClient.ts:1274
+(anonymous) @ GoTrueClient.ts:2416
+(anonymous) @ GoTrueClient.ts:1184Understand this error
+hook.js:608 TypeError: Failed to fetch
+    at helpers.ts:105:23
+    at _handleRequest2 (fetch.ts:184:20)
+    at _request (fetch.ts:157:22)
+    at GoTrueClient.ts:2058:24
+    at async helpers.ts:228:26
+overrideMethod @ hook.js:608
+_handleRequest2 @ fetch.ts:188
+await in _handleRequest2
+_request @ fetch.ts:157
+(anonymous) @ GoTrueClient.ts:2058
+await in (anonymous)
+(anonymous) @ helpers.ts:228
+await in (anonymous)
+(anonymous) @ helpers.ts:241
+retryable @ helpers.ts:223
+_refreshAccessToken @ GoTrueClient.ts:2050
+_callRefreshToken @ GoTrueClient.ts:2201
+__loadSession @ GoTrueClient.ts:1371
+await in __loadSession
+_useSession @ GoTrueClient.ts:1274
+(anonymous) @ GoTrueClient.ts:2416
+(anonymous) @ GoTrueClient.ts:1184Understand this error
+hook.js:608 TypeError: Failed to fetch
+    at helpers.ts:105:23
+    at _handleRequest2 (fetch.ts:184:20)
+    at _request (fetch.ts:157:22)
+    at GoTrueClient.ts:2058:24
+    at async helpers.ts:228:26
+overrideMethod @ hook.js:608
+_handleRequest2 @ fetch.ts:188
+await in _handleRequest2
+_request @ fetch.ts:157
+(anonymous) @ GoTrueClient.ts:2058
+await in (anonymous)
+(anonymous) @ helpers.ts:228
+await in (anonymous)
+(anonymous) @ helpers.ts:241
+retryable @ helpers.ts:223
+_refreshAccessToken @ GoTrueClient.ts:2050
+_callRefreshToken @ GoTrueClient.ts:2201
+__loadSession @ GoTrueClient.ts:1371
+await in __loadSession
+_useSession @ GoTrueClient.ts:1274
+(anonymous) @ GoTrueClient.ts:2416
+(anonymous) @ GoTrueClient.ts:1184Understand this error
